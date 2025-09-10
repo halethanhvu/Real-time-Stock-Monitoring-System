@@ -1,0 +1,9 @@
+run test case
+
+javac -cp class -d class source/*.java util/*.java TestRunner.java
+java -cp class TestRunner
+
+run Main:
+javac -cp class -d class source/*.java util/*.java
+java -cp class Main
+mvn exec:java "-Dexec.mainClass=com.myproject.Main"

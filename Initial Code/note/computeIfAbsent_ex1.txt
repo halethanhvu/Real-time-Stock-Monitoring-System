@@ -1,0 +1,15 @@
+import java.util.HashMap;
+import java.util.Map;
+
+public class Main {
+    public static void main(String[] args) {
+        Map<String, Integer> map = new HashMap<>();
+        
+        // Thêm giá trị bằng computeIfAbsent
+        map.computeIfAbsent("key1", k -> 100); // Giá trị "key1" chưa tồn tại, thêm giá trị 100
+        map.computeIfAbsent("key1", k -> 200); // Giá trị "key1" đã tồn tại, không thay đổi
+        
+        // In kết quả
+        System.out.println(map); // {key1=100}
+    }
+}

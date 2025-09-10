@@ -1,0 +1,70 @@
+package com.myproject;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class StockRealtimePriceView implements StockViewer {
+    private final Map<String, Double> lastPrices = new HashMap<>();
+
+    // Constructor
+    public StockRealtimePriceView() {
+        logRealtimeInfo();
+    }
+
+    /*
+    @Override
+    public void onUpdate(StockPrice stockPrice) {
+        // Lấy mã chứng khoán và giá trị mới
+        String stockCode = stockPrice.getCode();
+        double newPrice = stockPrice.getAvgPrice(); // Giá trung bình mới
+
+        // Kiểm tra xem mã chứng khoán đã tồn tại trong lastPrices hay chưa
+        Double oldPrice = lastPrices.get(stockCode);
+
+        if (oldPrice == null) {
+            // Nếu chưa tồn tại, thêm giá trị mới vào Map và ghi log
+            lastPrices.put(stockCode, newPrice);
+            Logger.logRealtime(stockCode, newPrice);
+        } else if (oldPrice != newPrice) {
+            // Nếu giá trị đã tồn tại nhưng thay đổi, cập nhật giá và ghi log
+            lastPrices.put(stockCode, newPrice);
+            Logger.logRealtime(stockCode, newPrice);
+        }
+        // Nếu giá không thay đổi, không làm gì cả
+    }
+    */
+
+    @Override
+    public void onUpdate(StockPrice stockPrice) {
+        String stockCode = stockPrice.getCode();
+        double newPrice = stockPrice.getAvgPrice();
+
+        // Kiểm tra và cập nhật giá trị trong Map
+        lastPrices.compute(stockCode, (key, oldPrice) -> {
+            if (oldPrice == null || oldPrice != newPrice) {
+                // Ghi log nếu giá thay đổi hoặc chưa tồn tại
+                Logger.logRealtime(key, newPrice);
+
+                // Tích hợp logic cập nhật giá chi tiết giống hàm updatePrice
+                double highest = oldPrice == null ? newPrice : Math.max(oldPrice, newPrice);
+                double lowest = oldPrice == null ? newPrice : Math.min(oldPrice, newPrice);
+                double totalPrice = oldPrice == null ? newPrice : oldPrice + newPrice;
+                
+                // Bạn có thể mở rộng thêm các logic khác
+                Logger.logDetails(key, highest, lowest, newPrice, totalPrice);
+
+                return newPrice; // Cập nhật giá trị mới
+            }
+            return oldPrice; // Giữ nguyên giá trị cũ nếu không thay đổi
+        });
+    }
+
+
+    // Ghi log thông tin giá hiện tại
+    private void logRealtimeInfo() {
+        for (Map.Entry<String, Double> entry : lastPrices.entrySet()) {
+            Double price = entry.getValue();
+            Logger.logRealtime(entry.getKey(), price);
+        }
+    }
+}

@@ -1,0 +1,45 @@
+import java.util.HashMap;
+import java.util.Map;
+
+public class StockTracker {
+    // Hàm main để khởi chạy chương trình
+    public static void main(String[] args) {
+        // Tạo một Map để theo dõi mã chứng khoán
+        Map<String, StockData> stockMap = new HashMap<>();
+
+        // Thêm hoặc lấy dữ liệu của mã chứng khoán
+        StockData stock = stockMap.computeIfAbsent("AAPL", key -> new StockData(key, 150.0));
+
+        // Cập nhật giá trị giá chứng khoán
+        stock.setPrice(155.0);
+
+        // In kết quả ra console
+        System.out.println(stockMap);
+    }
+}
+
+// Lớp StockData để lưu thông tin mã chứng khoán
+class StockData {
+    private String symbol; // Tên mã chứng khoán
+    private double price;  // Giá của mã chứng khoán
+
+    // Constructor để khởi tạo StockData
+    public StockData(String symbol, double price) {
+        this.symbol = symbol;
+        this.price = price;
+    }
+
+    // Phương thức cập nhật giá chứng khoán
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    // Ghi đè phương thức toString để in thông tin đối tượng
+    @Override
+    public String toString() {
+        return "StockData{" +
+                "symbol='" + symbol + '\'' +
+                ", price=" + price +
+                '}';
+    }
+}
